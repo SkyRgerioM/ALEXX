@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PARA DE SEGUIR O PROTOCOLO! 🇯🇲</title>
+    <!-- Tailwind para Estilização Rápida -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- GSAP para Animações Ultra Suaves -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Archivo+Black&family=Outfit:wght@300;400;700;900&display=swap');
+
+        :root {
+            --jamaica-green: #009b3a;
+            --jamaica-yellow: #fed100;
+            --jamaica-black: #000000;
+        }
+
+        body {
+            background-color: #050505;
+            color: white;
+            font-family: 'Outfit', sans-serif;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Archivo Black', sans-serif;
+        }
+
+        .gradient-text {
+            background: linear-gradient(90deg, var(--jamaica-green), var(--jamaica-yellow), #fff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .glass-card:hover {
+            border-color: var(--jamaica-green);
+            background: rgba(0, 155, 58, 0.05);
+        }
+
+        .day-btn.active {
+            background: linear-gradient(90deg, var(--jamaica-green), var(--jamaica-yellow));
+            color: black;
+            box-shadow: 0 0 20px rgba(0, 155, 58, 0.4);
+        }
+
+        /* Scrollbar Customizada */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #050505; }
+        ::-webkit-scrollbar-thumb { background: var(--jamaica-green); border-radius: 10px; }
+
+        .image-mask {
+            mask-image: radial-gradient(circle, black 50%, transparent 100%);
+        }
+
+        .bg-glow {
+            position: absolute;
+            width: 40vw;
+            height: 40vw;
+            border-radius: 50%;
+            filter: blur(120px);
+            z-index: 0;
+            opacity: 0.15;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Glows de Fundo -->
+    <div class="bg-glow top-0 left-0 bg-green-600"></div>
+    <div class="bg-glow bottom-0 right-0 bg-yellow-500"></div>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex flex-col justify-center items-center px-6 text-center overflow-hidden">
+        <div class="z-10">
+            <div class="flex items-center justify-center gap-4 mb-6" id="hero-badge">
+                <div class="h-[2px] w-12 bg-green-500"></div>
+                <span class="text-yellow-400 font-black tracking-[0.4em] uppercase text-[10px]">JAMAICAN ELITE 🇯🇲</span>
+                <div class="h-[2px] w-12 bg-green-500"></div>
+            </div>
+
+            <h1 class="text-6xl md:text-8xl lg:text-[10rem] font-black italic leading-none uppercase mb-6" id="hero-title">
+                PARA DE SEGUIR <br>
+                <span class="gradient-text">O PROTOCOLO!</span>
+            </h1>
+
+            <h2 class="text-2xl md:text-4xl font-light italic text-zinc-400 tracking-widest uppercase mb-12" id="hero-subtitle">
+                SEU NOVO TREINO, <span class="text-white font-bold underline decoration-green-500">ALEX</span>
+            </h2>
+
+            <div class="relative inline-block" id="alex-img-container">
+                <div class="absolute -inset-4 bg-gradient-to-r from-green-600 to-yellow-500 rounded-full blur-2xl opacity-20 animate-pulse"></div>
+                <img src="WhatsApp Image 2026-01-28 at 23.58.54.jpeg" alt="Alex" class="relative w-56 h-56 md:w-80 md:h-80 object-cover rounded-full border-4 border-black shadow-2xl grayscale hover:grayscale-0 transition-all duration-700">
+            </div>
+        </div>
+
+        <div class="absolute bottom-10 animate-bounce text-zinc-600">
+            <i data-lucide="chevron-down" size="40"></i>
+        </div>
+    </section>
+
+    <!-- Regra de Ouro -->
+    <section class="py-32 px-6 max-w-5xl mx-auto" id="rule-section">
+        <div class="glass-card p-10 md:p-16 rounded-[40px] relative overflow-hidden">
+            <div class="absolute top-0 left-0 w-2 h-full bg-yellow-400"></div>
+            <div class="flex flex-col md:flex-row gap-10 items-center">
+                <div class="p-8 bg-yellow-400 rounded-3xl text-black">
+                    <i data-lucide="timer" size="64"></i>
+                </div>
+                <div>
+                    <h3 class="text-4xl font-black italic uppercase mb-4 text-green-500">AQUECIMENTO NA MÁQUINA</h3>
+                    <p class="text-xl text-zinc-400 italic mb-8">
+                        "Sem frescura de mobilidade. O sangue precisa entrar no músculo alvo AGORA."
+                    </p>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="bg-black/50 p-6 rounded-2xl border border-white/5">
+                            <span class="text-yellow-400 font-bold block mb-1">SET 01 (AQUECER)</span>
+                            15-20 Repetições com carga leve. Foco na contração.
+                        </div>
+                        <div class="bg-black/50 p-6 rounded-2xl border border-white/5">
+                            <span class="text-green-500 font-bold block mb-1">SET 02 (VÁLIDA)</span>
+                            Peso Máximo. Falha Total. Sem dó.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Treino Section -->
+    <section class="py-32 px-6 max-w-7xl mx-auto" id="workout-section">
+        <div class="text-center mb-16">
+            <h2 class="text-5xl md:text-7xl font-black italic uppercase mb-4">MAPA DE <span class="text-green-500">GUERRA</span></h2>
+            <div class="h-1 w-32 bg-yellow-400 mx-auto rounded-full"></div>
+        </div>
+
+        <!-- Seletor de Dias -->
+        <div class="flex flex-wrap justify-center gap-3 mb-16" id="day-selector">
+            <button onclick="showDay('seg')" class="day-btn active px-8 py-4 rounded-full font-black uppercase text-xs tracking-widest border border-white/10 transition-all" data-day="seg">Segunda</button>
+            <button onclick="showDay('ter')" class="day-btn px-8 py-4 rounded-full font-black uppercase text-xs tracking-widest border border-white/10 transition-all" data-day="ter">Terça</button>
+            <button onclick="showDay('qua')" class="day-btn px-8 py-4 rounded-full font-black uppercase text-xs tracking-widest border border-white/10 transition-all" data-day="qua">Quarta (OFF)</button>
+            <button onclick="showDay('qui')" class="day-btn px-8 py-4 rounded-full font-black uppercase text-xs tracking-widest border border-white/10 transition-all" data-day="qui">Quinta</button>
+            <button onclick="showDay('sex')" class="day-btn px-8 py-4 rounded-full font-black uppercase text-xs tracking-widest border border-white/10 transition-all" data-day="sex">Sexta</button>
+            <button onclick="showDay('sab')" class="day-btn px-8 py-4 rounded-full font-black uppercase text-xs tracking-widest border border-white/10 transition-all text-red-500" data-day="sab">Sábado</button>
+            <button onclick="showDay('dom')" class="day-btn px-8 py-4 rounded-full font-black uppercase text-xs tracking-widest border border-white/10 transition-all text-blue-400" data-day="dom">Domingo</button>
+        </div>
+
+        <!-- Container do Treino -->
+        <div id="workout-display" class="grid lg:grid-cols-2 gap-8">
+            <!-- JS vai injetar aqui -->
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-32 text-center bg-black/50 border-t border-white/5">
+        <div class="max-w-4xl mx-auto px-6">
+            <i data-lucide="zap" class="mx-auto text-yellow-400 mb-6 fill-yellow-400" size="48"></i>
+            <h4 class="text-4xl font-black italic uppercase mb-4">RESPEITA O SANGUE JAMAICANO</h4>
+            <p class="text-zinc-500 tracking-[0.3em] uppercase text-xs">Desenvolvido por Rogério System • 2026</p>
+        </div>
+    </footer>
+
+    <script>
+        // Inicializar Icones
+        lucide.createIcons();
+
+        // Dados do Treino
+        const workoutData = {
+            seg: {
+                title: "Upper Body - Força Bruta",
+                color: "text-green-500",
+                exercises: [
+                    ["Supino Inclinado", "2 Séries x Peso Máximo"],
+                    ["Cross Over", "2 Séries x Peso Máximo"],
+                    ["Puxada Aberta", "2 Séries x Peso Máximo"],
+                    ["Remada Curvada", "2 Séries x Peso Máximo"],
+                    ["Rosca Direta", "1 Série x Peso Máximo"],
+                    ["Tríceps Corda", "1 Série x Peso Máximo"],
+                    ["Desenvolvimento", "1 Série x Peso Máximo"]
+                ]
+            },
+            ter: {
+                title: "Lower Body - Pilares de Aço",
+                color: "text-yellow-400",
+                exercises: [
+                    ["Cadeira Extensora", "2 Séries x Peso Máximo"],
+                    ["Leg Press 45º", "2 Séries x Peso Máximo"],
+                    ["Agachamento Hack", "1 Série Final (Falha total)"]
+                ]
+            },
+            qua: {
+                title: "OFF - Recuperação",
+                color: "text-zinc-500",
+                exercises: [
+                    ["Descanso Total", "Nada de academia."],
+                    ["Hidratação", "4-5 Litros de água."],
+                    ["Sono", "Mínimo 8 horas."]
+                ]
+            },
+            qui: {
+                title: "Upper Body - Rotacionado",
+                color: "text-green-500",
+                exercises: [
+                    ["Supino Reto", "2 Séries x Peso Máximo"],
+                    ["Peck Deck", "2 Séries x Peso Máximo"],
+                    ["Remada Baixa", "2 Séries x Peso Máximo"],
+                    ["Puxada Triângulo", "2 Séries x Peso Máximo"],
+                    ["Rosca Martelo", "1 Série x Peso Máximo"],
+                    ["Tríceps Testa", "1 Série x Peso Máximo"],
+                    ["Elevação Lateral", "2 Séries (Pump Extremo)"]
+                ]
+            },
+            sex: {
+                title: "Lower Body - Explosão",
+                color: "text-yellow-400",
+                exercises: [
+                    ["Agachamento Livre", "2 Séries x Peso Máximo"],
+                    ["Cama Flexora", "2 Séries x Peso Máximo"],
+                    ["Extensora Unilateral", "1 Série x Exaustão"]
+                ]
+            },
+            sab: {
+                title: "Cardio de Alta Intensidade",
+                color: "text-red-500",
+                exercises: [
+                    ["Transar com a Giovanna", "Treino de endurance vigoroso."],
+                    ["Não pular", "Atividade física obrigatória."],
+                    ["Foco", "Intensidade máxima."]
+                ]
+            },
+            dom: {
+                title: "Mobilidade e Lifestyle",
+                color: "text-blue-400",
+                exercises: [
+                    ["Andar de Skate", "Role livre pela cidade."],
+                    ["Equilíbrio", "Recuperação ativa."],
+                    ["Paz", "Mentalize os ganhos da semana."]
+                ]
+            }
+        };
+
+        function showDay(day) {
+            // Atualizar Botões
+            document.querySelectorAll('.day-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if(btn.dataset.day === day) btn.classList.add('active');
+            });
+
+            const data = workoutData[day];
+            const container = document.getElementById('workout-display');
+
+            // Animação de Saída
+            gsap.to(container, { opacity: 0, x: -20, duration: 0.3, onComplete: () => {
+                
+                let exerciseHtml = data.exercises.map(ex => `
+                    <div class="flex items-center justify-between p-5 rounded-2xl bg-white/5 border border-white/5 hover:border-green-500/30 transition-all group">
+                        <div>
+                            <h4 class="font-bold text-lg uppercase group-hover:text-yellow-400 transition-colors">${ex[0]}</h4>
+                            <p class="text-sm text-zinc-500 italic">${ex[1]}</p>
+                        </div>
+                        <i data-lucide="dumbbell" class="text-zinc-800 group-hover:text-green-500"></i>
+                    </div>
+                `).join('');
+
+                container.innerHTML = `
+                    <div class="glass-card p-10 rounded-[40px]">
+                        <h3 class="text-4xl font-black italic uppercase mb-8 ${data.color}">${data.title}</h3>
+                        <div class="space-y-4">
+                            ${exerciseHtml}
+                        </div>
+                    </div>
+                    <div class="relative overflow-hidden rounded-[40px] bg-gradient-to-br from-green-900/20 to-black p-12 flex flex-col justify-center border border-green-500/10">
+                         <div class="relative z-10">
+                            <i data-lucide="skull" class="text-yellow-400 mb-6" size="48"></i>
+                            <h4 class="text-3xl font-black italic uppercase mb-4">REGRAS DO <span class="text-green-500">ALEX</span></h4>
+                            <ul class="space-y-4 text-zinc-400 text-lg italic">
+                                <li>• Máximo 2 Séries por exercício</li>
+                                <li>• Carga máxima sempre</li>
+                                <li>• Falha concêntrica absoluta</li>
+                                <li>• Descanso mínimo (Max 60s)</li>
+                            </ul>
+                         </div>
+                    </div>
+                `;
+                
+                lucide.createIcons();
+                
+                // Animação de Entrada
+                gsap.to(container, { opacity: 1, x: 0, duration: 0.5 });
+            }});
+        }
+
+        // GSAP Scroll Animations
+        gsap.registerPlugin(ScrollTrigger);
+
+        window.addEventListener('load', () => {
+            showDay('seg');
+
+            gsap.from("#hero-title", { y: 100, opacity: 0, duration: 1.2, ease: "power4.out" });
+            gsap.from("#hero-subtitle", { y: 50, opacity: 0, duration: 1.2, delay: 0.3, ease: "power4.out" });
+            gsap.from("#alex-img-container", { scale: 0.5, opacity: 0, duration: 1.5, delay: 0.5, ease: "elastic.out(1, 0.5)" });
+
+            gsap.from("#rule-section", {
+                scrollTrigger: { trigger: "#rule-section", start: "top 80%" },
+                y: 100,
+                opacity: 0,
+                duration: 1
+            });
+        });
+    </script>
+</body>
+</html>
